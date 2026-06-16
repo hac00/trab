@@ -1,0 +1,51 @@
+use jogos_ref;
+
+db.desenvolvedores.insertMany([
+  { _id: ObjectId("64a000000000000000000001"), name: "CD Projekt Red", pais: Polonia },
+  { _id: ObjectId("64a000000000000000000002"), name: "FromSoftware", pais: Japao }
+]);
+
+db.pltaformas.insertMany([
+  { _id: ObjectId("64a000000000000000000010"), name: "PC", console: false},
+  { _id: ObjectId("64a000000000000000000011"), name: "PS5", console: true},
+  { _id: ObjectId("64a000000000000000000012"), name: "PS4", console: true},
+  { _id: ObjectId("64a000000000000000000013"), name: "XBO", console: true}
+])
+
+db.jogos.insertMany([
+  {
+    titulo: "The Witcher 3: Wild Hunt",
+    ano: 2015,
+    desenvolvedor_id: ObjectId("id do objeto"),
+    plataforma_id: [
+      ObjectId("64a000000000000000000010"),
+      ObjectId("64a000000000000000000011")
+    ]
+  },
+  {
+    titulo: "Cyberpunk 2077",
+    ano: 2020,
+    desenvolvedor_id: ObjectId("64a000000000000000000001"),
+    plataforma_id: [
+      ObjectId("64a000000000000000000010"),
+      ObjectId("64a000000000000000000011"),
+      ObjectId("64a000000000000000000012")
+    ]
+  },
+  {
+    titulo: "Elden Ring",
+    ano: 2022,
+    desenvolvedor_id: ObjectId("64a000000000000000000002"),
+    plataforma_id: [
+      ObjectId("64a000000000000000000010"),
+      ObjectId("64a000000000000000000011"),
+      ObjectId("64a000000000000000000012"),
+      ObjectId("64a000000000000000000013")
+    ]
+  }
+]);
+
+var dev = db.desenvolvedores.findOne({ nome: "CD Projekt Red" });
+db.jogos.find({ desenvolvedor_id: dev._id }).pretty()
+var ps5 = db.plataformas.findOne({ nome: "PS5" });
+db.jogos.find({ plataforma_ids: ps5._id }).pretty()

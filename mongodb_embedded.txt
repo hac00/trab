@@ -1,0 +1,45 @@
+db.createCollection("jogos");
+
+db.jogos.insertOne({
+  titulo: "The Witcher 3: Wild Hunt",
+  ano: 2015,
+  desenvolvedor: {
+    nome: "CD Projekt Red",
+    pais: "Polonia"
+  },
+  plataforma: [
+    { nome: "PC", console: false },
+    { nome: "PS5", console: true }
+  ]
+});
+
+db.jogos.insertOne({
+  titulo: "Cyberpunk 2077",
+  ano: 2020,
+  desenvolvedor: {
+    nome: "CD Projekt Red",
+    pais: "Polonia"
+  },
+  plataforma: [
+    { nome: "PC", console: false },
+    { nome: "PS5", console: true },
+    { nome: "PS4", console: true }
+  ]
+});
+
+db.jogos.insertOne({
+  titulo: "Elden Ring",
+  ano: 2022,
+  desenvolvedor: {
+    nome: "FromSoftware",
+    pais: "Japao"
+  },
+  plataforma: [
+    { nome: "PC", console: false },
+    { nome: "PS5", console: true },
+    { nome: "XBO", console: true }
+  ]
+});
+
+db.jogos.find({ "plataforma.nome": "PS5" }).pretty()
+db.jogos.find({ "desenvolvedor.nome": "CD Projekt Red" }).pretty()
